@@ -1,0 +1,100 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\froman\fcharset0 Times-Bold;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red27\green27\blue27;\red255\green255\blue255;
+}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c14118\c14118\c14118;\cssrgb\c100000\c100000\c100000;
+}
+\paperw11900\paperh16840\margl1440\margr1440\vieww23100\viewh17240\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs32 \cf0 \expnd0\expndtw0\kerning0
+\
+
+\f1\b \cf3 \cb4 Q.1 -\'a0
+\f0\b0 \cf0 \cb1 \
+\
+\cf3 \cb4 const obj = \{\cf0 \cb1 \
+\cf3 \cb4 \'a0\'a0a: 1,\cf0 \cb1 \
+\cf3 \cb4 \'a0 b: \{ c: 2, d: \{ e: 3, f: 4 \} \}\cf0 \cb1 \
+\cf3 \cb4 \};\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 Output Like \'a0[]Object\cf0 \cb1 \
+\cf3 \cb4 Example \{\cf0 \cb1 \
+\cf3 \cb4 leaf A: 1,\cf0 \cb1 \
+\cf3 \cb4 Leaf C\'a0 : 2\cf0 \cb1 \
+\cf3 \cb4 \}\cf0 \cb1 \
+\
+\
+\
+
+\f1\b \cf3 \cb4 Solution 1 -\'a0
+\f0\b0 \cf0 \cb1 \
+\
+\cf3 \cb4 const obj = \{\cf0 \cb1 \
+\cf3 \cb4 a: 1,\cf0 \cb1 \
+\cf3 \cb4 b: \{ c: 2, d: \{ e: 3, f: 4 \} \}\cf0 \cb1 \
+\
+\cf3 \cb4 \};\cf0 \cb1 \
+\cf3 \cb4 function getLeafs(obj, result = \{\}) \{\cf0 \cb1 \
+\cf3 \cb4 \'a0for (const key in obj) \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 const value = obj[key];\cf0 \cb1 \
+\
+\cf3 \cb4 \'a0 \'a0 if (typeof value !== "object") \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 result[key] = value;\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0\} else \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 getLeafs(value, result);\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0\}\cf0 \cb1 \
+\cf3 \cb4 \'a0 return result;\cf0 \cb1 \
+\cf3 \cb4 \}\cf0 \cb1 \
+\
+\cf3 \cb4 const result = getLeafs(obj);\cf0 \cb1 \
+\cf3 \cb4 console.log(result);\cf0 \cb1 \
+\
+\
+\
+
+\f1\b \cf3 \cb4 Q.2 -
+\f0\b0 \cf0 \cb1 \
+\cf3 \cb4 const obj = \{\cf0 \cb1 \
+\cf3 \cb4 \'a0\'a0a: 1,\cf0 \cb1 \
+\cf3 \cb4 \'a0\'a0b: \{ a: 2, d: \{ e: 3, a: 4 \} \}\cf0 \cb1 \
+\cf3 \cb4 \};\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 a: 1, b.a: 2, b.d.a: 4\cf0 \cb1 \
+\
+\
+\
+
+\f1\b \cf3 \cb4 Solution 2 -\'a0
+\f0\b0 \cf0 \cb1 \
+\cf3 \cb4 const obj = \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 a: 1,\cf0 \cb1 \
+\cf3 \cb4 \'a0 b: \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 a: 2,\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 d: \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 e: 3,\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 a: 4\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \};\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 //\'a0Full Path Technique\cf0 \cb1 \
+\cf3 \cb4 function findAKeys(source, currentPath = "") \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 for (const key in source) \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 const fullPath = currentPath ? `$\{currentPath\}.$\{key\}` : key;\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 if (key === "a") \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 console.log(`$\{fullPath\}: $\{source[key]\}`);\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 if (typeof source[key] === "object" && source[key] !== null) \{\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \'a0 findAKeys(source[key], fullPath);\cf0 \cb1 \
+\cf3 \cb4 \'a0 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \'a0 \}\cf0 \cb1 \
+\cf3 \cb4 \}\cf0 \cb1 \
+\cf3 \cb4 \'a0\cf0 \cb1 \
+\cf3 \cb4 FindAKeys(obj);\'a0\cf0 \cb1 \
+\
+}
